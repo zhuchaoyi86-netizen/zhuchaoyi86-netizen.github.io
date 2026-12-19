@@ -4,6 +4,7 @@ const projects = [
  ["互动网络中的 AI 使用经验扩散","在 2,407 个节点上模拟经验扩散。传播概率为 0.04 时，优先选择高度数节点，100 次中有 3 次扩散消失，随机选择时为 27 次。","Python · NumPy · SIS","network-diffusion","实验报告","blob/main/SEEDING.md"],
  ["食品种草笔记的情感与点赞热度","从 9,999 条商品笔记筛出 2,899 条食品种草样本，分析正负评价同时出现时，点赞热度如何变化。结果反映统计关联。","Python · 文本清洗 · OLS","xiaohongshu-sentiment-study","研究摘要","blob/main/研究摘要.md"],
  ["一人食地图","课程小组项目。按预算、街道或菜品查找北京海淀的餐厅。在线版提供 24 家餐厅、50 道菜品与浏览器收藏，仓库保留 PHP 后台。","PHP · MariaDB · JavaScript","solo-dining"],
+ ["乐小鲜 · 校园水果商城运营台","从课程小组的 Axure 原型扩展为可交互的管理端。用 122 笔模拟订单演示商家审核、自提与售后退款，追踪实收金额和操作日志的变化。","Axure RP · JavaScript · 数据可视化","lexiaoxian"],
  ["中国近代文学图鉴","沿 1840 至 1949 年的时间轴浏览作家与文学社团，按作品检索，完成互动测验并阅读解析。","数字人文 · HTML · JavaScript","modern-chinese-literature"],
  ["动漫追番资料站","按题材、年份和类型筛选作品，查阅系列观看顺序，保存自己的追番清单。","JavaScript · Node.js · GitHub Pages","acg-anime-guide"]
 ];
