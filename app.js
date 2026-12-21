@@ -270,7 +270,7 @@ function slide(dir){
 }
 $$("[data-slide]").forEach(b=>b.onclick=()=>slide(+b.dataset.slide));
 document.addEventListener("keydown",e=>{
- if(reader.open || (!viewer.open && !e.target.closest(".cover")))return;
+ if(reader.open || (!viewer.open && !e.target.closest(".hero")))return;
  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
   e.preventDefault();
   slide(e.key==="ArrowLeft"?-1:1);

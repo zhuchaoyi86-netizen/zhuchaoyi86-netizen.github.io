@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14232e">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="朱超逸的个人网站。在北京读书，出门带着相机。这里有五辑行旅、四首旧体诗、数据研究和网页作品。">
 <title>朱超逸　/　Chaoyi Zhu</title>
 <link rel="canonical" href="https://zhuchaoyi86-netizen.github.io/">
@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="朱超逸 · Chaoyi Zhu">
-<meta property="og:description" content="我在北京读书，出门带着相机。有时写诗，也写代码。">
+<meta property="og:description" content="朱超逸的作品集 · 数据分析、网络建模与行旅摄影。">
 <meta property="og:url" content="https://zhuchaoyi86-netizen.github.io/">
 <meta property="og:image" content="https://zhuchaoyi86-netizen.github.io/assets/cove.webp">
 <meta property="og:image:alt" content="伊豆，两崖之间的海">
@@ -20,39 +20,55 @@
 <link rel="preload" as="font" href="assets/fonts/ink.woff2" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="image" href="assets/camera.webp">
-<link rel="stylesheet" href="style.css?v=11">
-<script defer src="app.js?v=11"></script>
-</head>
+<link rel="stylesheet" href="style.css?v=26">
+<script defer src="app.js?v=26"></script>
+<link rel="stylesheet" href="studio.css?v=26">
+<script defer src="lab.js?v=26"></script></head>
 <body data-page="home">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 32 32"><path d="M2 16H29M17 4L29 16 17 28" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
 </svg>
 <a class="skip" href="#content">跳到正文</a>
 <header>
-<a class="logo" href="#/" aria-label="朱超逸，返回首页">朱超逸</a>
+<a class="logo" href="#/" aria-label="朱超逸，返回首页"><svg aria-hidden="true" viewBox="0 0 32 32"><g fill="currentColor"><path transform="rotate(0 16 16)" d="M15 1a15 15 0 0 1 12 5H12Z"/><path transform="rotate(60 16 16)" d="M15 1a15 15 0 0 1 12 5H12Z"/><path transform="rotate(120 16 16)" d="M15 1a15 15 0 0 1 12 5H12Z"/><path transform="rotate(180 16 16)" d="M15 1a15 15 0 0 1 12 5H12Z"/><path transform="rotate(240 16 16)" d="M15 1a15 15 0 0 1 12 5H12Z"/><path transform="rotate(300 16 16)" d="M15 1a15 15 0 0 1 12 5H12Z"/></g></svg>朱超逸</a>
 <div class="clock">BEIJING　<time></time></div>
 <nav aria-label="切换栏目"><a href="#/">首页</a><a href="#/about">关于</a><a href="#/photos">行旅</a><a href="#/colors">拾色</a><a href="#/poetry">诗笺</a><a href="#/work">作品</a><a href="#/resume">简历</a></nav>
 <a class="git" href="https://github.com/zhuchaoyi86-netizen">GitHub <svg class="out"><use href="#arrow"/></svg></a>
 </header>
 <main id="content" tabindex="-1">
 <section id="home" class="cover" aria-label="首页">
-<div class="front"><h1>Chaoyi <em>Zhu</em></h1>
+<div class="front"><div class="mast"><h1>Chaoyi Zhu<span>.</span></h1>
+<div class="focus-copy"><p>数据分析、网络建模与交互设计</p><a href="#/work">浏览作品 <span aria-hidden="true">›</span></a><a href="#/resume">个人简历 <span aria-hidden="true">›</span></a></div></div>
 <div class="hero">
-<button class="scene" aria-label="放大封面照片"><img src="assets/camera.webp" alt="观景台上举着相机的人，身后是城市天际线" fetchpriority="high"></button>
+<button class="scene" aria-label="放大封面照片"><img width="1200" height="800" src="assets/camera.webp" alt="观景台上举着相机的人，身后是城市天际线" fetchpriority="high"></button>
 <div class="scene-meta">
 <div class="caption" aria-live="polite"><span id="counter">01 / 04</span><a id="caption" href="#/photos/tokyo/camera" title="在行旅中查看这张照片">东京 · 取景器</a></div>
 <div class="cover-index" role="group" aria-label="精选封面"></div>
 <div class="arrows"><button aria-label="上一张" data-slide="-1"><svg class="back"><use href="#arrow"/></svg></button><button aria-label="下一张" data-slide="1"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </div>
-<div class="frontline"><a class="verse-link" href="#/poetry/1">寂寂叶间过，娑娑丛里眠。<small>《四月二十八日夜风大作》</small></a>
-<a href="#/resume">个人简历 <svg class="out"><use href="#arrow"/></svg></a></div></div>
-<div class="paper"><div class="editorial">
-<a class="profile-link" href="#/about"><span>我在北京读书，出门带着相机。<br>有时写诗，也写代码。</span><svg class="out"><use href="#arrow"/></svg></a>
-<div class="collection"><a href="#/photos">行旅 <i>Field notes</i><small>五辑游记</small></a><a href="#/colors">拾色 <i>In colour</i><small>五组彩色影像</small></a></div>
 </div>
-<div class="selection">
-<a href="#/work" class="rubric"><span>作品选</span><i>Selected work</i><svg class="out"><use href="#arrow"/></svg></a>
+<div class="paper">
+<div class="lab pop"><div class="studio-line"><h2>数据实验室</h2><a href="#/work/research">全部研究 ›</a></div>
+<div class="labgrid">
+<article class="sim"><canvas id="sphere" width="760" height="470" aria-hidden="true"></canvas>
+<div class="simtext"><small>01　/　网络扩散</small><h3>从哪 40 个人开始？</h3>
+<p>2,407 位用户 · 1,500 次 SIS 模拟</p></div>
+<div class="metrics"><div class="switches"><button aria-pressed="true">第 10 步</button><button aria-pressed="false">最后 50 步均值</button></div>
+<div id="rates" aria-live="polite"></div>
+<div class="beta"><label for="beta">传播概率</label><input type="range" min="0" max="4" step="1" id="beta" value="4"><output for="beta"></output></div>
+<div class="footlink"><small>活跃比例 · 网络为示意图</small><a href="#/work/diffusion">实验详情 ›</a></div></div>
+</article>
+<article class="business"><small>02　/　商业分析</small><h3>校园水果店的一周</h3><p>乐小鲜 · 5 月 14 日至 20 日 · 模拟订单</p>
+<div class="receipt"><span>订单总额</span><b id="gmv"></b><span id="ordercount"></span></div>
+<div id="weeks"></div>
+<div class="footlink"><a href="#/work/lexiaoxian">项目介绍 ›</a><a href="https://zhuchaoyi86-netizen.github.io/lexiaoxian/">打开仪表盘 ↗</a></div></article>
+</div></div>
+<div class="pop galleryBand"><div class="studio-line"><h2>行旅与颜色</h2><a href="#/photos/all">全部照片 ›</a></div>
+<div class="duo"><a href="#/photos/izu/cove"><img loading="lazy" width="1084" height="724" src="assets/cove.webp" alt="伊豆海湾"><span>行旅　/　伊豆</span></a><a href="#/colors"><img loading="lazy" width="1084" height="724" src="assets/surf.webp" alt="海浪"><span>拾色　/　五组影像</span></a></div>
+<div class="linePoem"><a href="#/poetry/1">寂寂叶间过，娑娑丛里眠。 <small>《四月二十八日夜风大作》</small></a><a href="#/about">关于我 ›</a></div></div>
+<div class="selection pop">
+<a href="#/work" class="rubric"><span>更多作品</span><i>Selected work</i><svg class="out"><use href="#arrow"/></svg></a>
 <div class="features"></div></div>
 <div class="endnote"><span>© 朱超逸　Chaoyi Zhu</span><a href="https://github.com/zhuchaoyi86-netizen">GitHub <svg class="out"><use href="#arrow"/></svg></a><a class="to-top" href="#/">回到开头 <svg class="up"><use href="#arrow"/></svg></a></div>
 </div>
