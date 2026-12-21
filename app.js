@@ -52,8 +52,15 @@ const trips=[
 const photos=trips.flatMap(t=>t.shots.map(s=>[s[0],t.name+' · '+s[1],s[2],s[3]]));
 const localTime = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 function tick(){ $('time').textContent=localTime.format(new Date()); }
-tick();
-setInterval(tick,1000);
+let clockTimer;
+function syncClock(){
+ clearInterval(clockTimer);
+ if(document.hidden)return;
+ tick();
+ clockTimer=setInterval(tick,1000);
+}
+document.addEventListener("visibilitychange",syncClock);
+syncClock();
 
 const coverOrder=["camera","cove","surf","hill"].map(key=>photos.findIndex(row=>row[0]===key));
 let heroIndex=coverOrder[0],viewIndex=0;
@@ -76,13 +83,25 @@ setCoverInk(heroIndex);
 const viewer=$("#lightbox"), scene=$(".scene");
 const caption=(i,total=photos.length)=>pad(i+1)+" / "+pad(total);
 const path=i=>"assets/"+photos[i][0]+".webp";
+// Warm only the adjacent covers, after the first frame has loaded.
+function preloadCovers(){
+ if(navigator.connection?.saveData || document.body.dataset.page!=="home")return;
+ for(const id of [coverOrder[1],coverOrder.at(-1)]){
+  const image=new Image();
+  image.fetchPriority="low";
+  image.src=path(id);
+ }
+}
+window.addEventListener("load",preloadCovers,{once:true});
 function change(i,full){
  const n=(i+photos.length)%photos.length;
  const img=full?$(".viewer img"):$(".scene img");
+ if(!full && n===heroIndex)return;
  img.src=path(n);
  img.alt=photos[n][2];
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  img.animate([{opacity:.3},{opacity:1}],{duration:410,easing:'ease-out'});
+  img.getAnimations().filter(a=>a.id==="photo-fade").forEach(a=>a.cancel());
+  img.animate([{opacity:.62},{opacity:1}],{id:"photo-fade",duration:320,easing:"ease-out"});
  }
  if(full){
   viewer.classList.toggle("monochrome",viewOrder===coverOrder && photos[n][0]==="camera");
@@ -91,6 +110,7 @@ function change(i,full){
   $(".viewer-bar div").textContent=caption(viewOrder.indexOf(n),viewOrder.length)+"　"+photos[n][1];
  }else{
   heroIndex=n;
+  scene.setAttribute("aria-label","放大封面照片 · "+photos[n][1]);
   setCoverInk(n);
   img.style.objectPosition=photos[n][0]==="cove"?"39% 60%":photos[n][3];
   $("#caption").href=photoURL(n);
@@ -279,7 +299,8 @@ document.addEventListener("keydown",e=>{
 });
 for(const node of [scene, $(".viewer img")]){
  let start;
- node.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+ node.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ node.addEventListener('touchcancel',()=>{start=null},{passive:true});
  node.addEventListener('touchend',e=>{
   if(!start)return;
   const dx=e.changedTouches[0].pageX-start.pageX,dy=e.changedTouches[0].pageY-start.pageY;
@@ -300,7 +321,7 @@ const projects=[
   body:"我从 9,999 条商品笔记里筛出 2,899 条谈食品的种草笔记，其中有 359 条既夸也挑剔。把字数、配图数量和发布时间等因素考虑进去，这些有褒有贬的笔记依然往往收到更少的赞。至于读者为什么这样选，单凭点赞数还很难说。"},
  {title:"一人食地图",stack:"PHP　/　MARIADB",repo:"solo-dining",img:"solo",
   question:"今晚一个人，想吃两样菜。",
-  body:"一个人点一桌菜吃不完，点一道又总惦记另一样。我和同学把北京的 24 家餐厅、50 道菜放到一张地图上。搜搜“小份菜”，也可以把今晚吃什么交给“随机选一家”。"},
+  body:"一个人点一桌菜吃不完，点一道又总惦记另一样。我和同学把北京的 24 家餐厅、50 道菜放到一张地图上。按预算看看能选几家，搜搜“小份菜”，也可以把今晚吃什么交给“随机选一家”。"},
  {title:"中国近代文学图鉴",stack:"DIGITAL HUMANITIES",repo:"modern-chinese-literature",img:"literature",
   question:"翻开一本书，看看同一年还有谁在写。",
   body:"读文学史，常常记住了一部作品，却忘了和它同时问世的还有哪些文章。我把晚清到四十年代的作家、作品和文学社团排在一条时间轴上。可以从鲁迅读起，也可以从一本熟悉的书往回找。"},
@@ -324,14 +345,14 @@ const projects=[
 const essays=[
  [["从问答到网络","完整互动图有 6,939 个节点。仿真选取其中最大的连通分量，保留 2,407 个节点、2,549 条无向边。SIS 模型允许一个人退出讨论后再次活跃，身边活跃的邻居越多，下一步加入讨论的概率越大。"],
   ["让三种开局可比","固定退出概率为 0.20，每次观察 200 步。分别选联系最多、随机抽取和联系最少的 40 人作为起点。每档传播概率配对重复 100 次，三组共用同一套状态更新随机数。五档共运行 1,500 次。"],
-  ["开局与终局","传播概率为 0.20 时，第 10 步高度数组活跃比例为 31.54%，随机组为 23.15%。到了最后 50 步，均值只差约 0.006 个百分点。开局的领先未必能持续。这里的活跃是模型状态，不能据此估计真实用户的 AI 采用率。"]],
+  ["开局与终局","传播概率为 0.20 时，第 10 步，联系最多的一组活跃比例为 31.54%，随机组为 23.15%。到了最后 50 步，均值只差约 0.006 个百分点。开局的领先未必能持续。这里的活跃是模型状态，不能据此估计真实用户的 AI 采用率。"]],
  [["从文本到变量","独立完成清洗、食品类别识别和种草文本筛选。把情绪词在正文中的集中程度记作情绪密度，再单独标记正负评价并存的笔记，让语气强烈和态度矛盾能够分别比较。"],
   ["估计与复核","对点赞量做对数变换和缩尾处理，用普通最小二乘回归控制文本长度、配图、标签、营销措辞和发布时间等因素。采用 HC3 稳健标准误后，混合评价系数为 −0.3389，p 值为 0.0069。"],
   ["哪些结论站得住","情绪密度的系数为正，但 p 值为 0.1264，证据不足。混合评价的负向关联在替换指标和剔除极端样本后仍然存在。账号影响力和平台曝光可能同时影响点赞，因此我把发现限定在样本相关性上。"]],
  [["从一顿晚饭出发","先给出预算，搜店名或菜品，再查看位置和分量。没想好吃什么时，可以随机选店。找到合适的餐厅后，可以先收藏，吃完再从私密性、服务、分量、氛围和性价比五方面记录体验。"],
   ["数据库怎样串起一次用餐","课程小组项目。我的工作包括用 SQL 关联用户、餐厅和评价记录，让同一批数据既能按人查历史，也能按店看点评。完整版用 PHP、PDO 与 MariaDB 读写数据，评价表同时记录打卡与收藏状态。"],
   ["两个版本","公开体验版可检索、筛选、随机选店和查看菜品，收藏留在当前浏览器。注册、评价和后台管理在本地完整版中运行。餐厅数据用于课程演示，菜单和评分不代表实时营业情况。"]],
- [["把作家放回时代","围绕 1840 至 1949 年，将晚清、五四、三十年代和四十年代作为四个入口。作家档案通过作品关联到年表、文学社团和书架。作者按主要创作阶段归类，作品可以跨越分期。"],
+ [["把作家放回时代","围绕 1840 至 1949 年，将晚清、五四、三十年代和四十年代作为四个入口。作家档案通过作品关联到年表、文学社团和书架。作者按主要创作阶段归类，作品可以跨越分期。切到“生卒年对照”，还能看看哪些作家生活在同一时期。"],
   ["从一篇走到另一篇","搜索鲁迅，先读《呐喊》自序，再对照《彷徨》中的篇目。书架有 15 个阅读条目，单篇和合集存在重叠。阅读器保留原文来源，可切换转写版本，并在本机保存段落书签。"],
   ["复习与校读","综合测验每轮 8 题，专项每轮 5 题，错题可重练。按活动地绘制的路线只帮助理解空间关系。遇到异体字、校注和版本差异，仍需回到所引底本核对。"]],
  [["先找到，再排顺序","既能按题材、年代、类型和评分缩小范围，也能直接检索一部作品。打开系列页，可以顺着观看顺序区分正篇、番外和剧场版，再到对应平台检索。"],
@@ -346,7 +367,7 @@ const essays=[
  [["内容分工","北京市级大学生创新创业训练计划项目。我负责音乐制作教程和作品展示视频的拍摄、剪辑，团队同时承接音乐制作委托，探索线上内容与线下服务如何配合。"],
   ["让过程听得见","教程要让观众跟得上操作，展示片需要尽早让人听到作品。拍摄与剪辑面对同一份音乐素材，却要处理不同的节奏、信息密度和声音重点。"],
   ["截至中期","截至 2025 年 12 月中期检查，团队相关账号累计播放近 20 万次，工作室完成十余项委托，累计收入超过 1 万元。数字统计的是团队阶段成果，不能由此推算单条视频带来的订单量。"]],
- [["从原型到可操作的页面","把商家审核、商品管理、订单自提和售后串在一起。管理员可以从待办直接进入筛选结果。资料不完整的商家不能通过审核，已自提的订单也不能重复确认。"],
+ [["从原型到可操作的页面","在经营概览里按商家和日期筛选，点折线上的圆点，就能核对当天的订单。管理员可以从待办直接进入筛选结果。资料不完整的商家不能通过审核，已自提的订单也不能重复确认。"],
   ["一笔可以核对的退款","在售后申请里打开 LX51114。批准退款后，待处理申请从 3 条减到 2 条，5 月 20 日实收从 327.40 元降到 317.50 元。订单总数不变，操作日志里可以核对状态变化。"],
   ["如何计算实收","按下单日汇总已支付金额，只扣除已经同意的全额退款。金额按分计算。演示数据为虚构样本，状态保存在当前浏览器中，可以随时重置，不涉及真实支付。"]]
 ];
@@ -362,7 +383,7 @@ $("#projects").innerHTML=projects.map((p,i)=>`
  <details ${i===0?'open':''}>
  <summary><span class="idx">/ ${pad(i+1)}</span><h3>${p.title}</h3><span class="stack">${p.stack}</span><span class="toggle" aria-hidden="true"></span></summary>
  <div class="case">
- ${p.facts?evidence(p):graphic[i]||`<a href="${pages+p.repo}/"><img loading="lazy" src="assets/${p.img}.jpg" alt="${p.title}首页"></a>`}
+ ${p.facts?evidence(p):graphic[i]||`<a href="${pages+p.repo}/"><img loading="lazy" src="assets/${p.img}.jpg?v=27" alt="${p.title}首页"></a>`}
  <div><h4>${p.question}</h4><p>${p.body}</p>${i===0?'<p id="finding" aria-live="polite"></p>':""}
  ${p.repo?`<div class="links"><a href="${p.report?github+p.repo+'/blob/main/'+p.report:pages+p.repo+'/'}">${p.report?'阅读研究':'在线体验'} ${arrow}</a><a href="${github+p.repo}">项目源码 ${arrow}</a></div>`:""}</div>
  </div><div class="essay">${essays[i].map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join("")}</div></details>`).join("");
@@ -426,14 +447,14 @@ function render(){
  const [,name,detail,photoKey]=location.hash.split("/");
  const key=pagesByName.has(name)?name:"home";
  const section=pagesByName.get(key);
- const chapter=chapters.findIndex(a=>a.hash==="#/"+key);
+ const chapter=chapters.findIndex(a=>a.hash===(key==="home"?"#/":"#/"+key));
  const previous=document.body.dataset.page;
  if(reader.open)reader.close();
  if(viewer.open)viewer.close();
  document.body.dataset.page=key;
  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.body).getPropertyValue("--ground").trim();
  for(const node of pagesByName.values())node.hidden=node!==section;
- $$("header nav a").forEach(a=>setActive(a,a.hash==="#/"+key));
+ $$("header nav a").forEach(a=>setActive(a,a.hash===(key==="home"?"#/":"#/"+key)));
  document.title=(chapter<0?"":chapters[chapter].textContent+"　/　")+"朱超逸　Chaoyi Zhu";
  if(chapter>=0){
   const following=chapters[(chapter+1)%chapters.length];
@@ -451,7 +472,7 @@ function render(){
   section.animate([{opacity:.3},{opacity:1}],{duration:320,easing:"ease-out"});
  window.scrollTo(0,0);
  if(previous!==key || !document.activeElement.closest("header,.travel-nav"))$("main").focus({preventScroll:true});
- if(key==="work"&&activeWork>0){
+ if(key==="work"&&activeWork>=0){
   const target=projectPanels[activeWork].querySelector("summary");
   target.scrollIntoView({block:"start"});
   target.focus({preventScroll:true});
@@ -462,8 +483,13 @@ $(".skip").onclick=e=>{e.preventDefault();$("main").focus({preventScroll:true});
 $(".to-top").onclick=e=>{e.preventDefault();window.scrollTo(0,0);$(".logo").focus({preventScroll:true})};
 document.addEventListener("click",e=>{
  const a=e.target.closest('a[href^="#/"]');
- if(a && a.hash===location.hash && !e.defaultPrevented && !e.metaKey && !e.ctrlKey){
+ if(a && a.hash===location.hash && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
   e.preventDefault();
+  if(viewer.open && a.matches(".read-trip")){
+   viewer.close();
+   $(".frame").focus({preventScroll:true});
+   return;
+  }
   window.scrollTo(0,0);
  }
 });
