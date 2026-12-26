@@ -4,6 +4,8 @@
 
 [关于](https://zhuchaoyi86-netizen.github.io/#/about) · [行旅](https://zhuchaoyi86-netizen.github.io/#/photos) · [拾色](https://zhuchaoyi86-netizen.github.io/#/colors) · [诗笺](https://zhuchaoyi86-netizen.github.io/#/poetry) · [作品](https://zhuchaoyi86-netizen.github.io/#/work) · [简历](https://zhuchaoyi86-netizen.github.io/#/resume)
 
+[世界电影地图](https://cineatlas-world.pages.dev/) · [电影地图手记](https://zhuchaoyi86-netizen.github.io/#/work/cineatlas) · [一人食地图](https://zhuchaoyi86-netizen.github.io/#/work/dining) · [乐小鲜经营分析](https://zhuchaoyi86-netizen.github.io/#/work/lexiaoxian)
+
 ## 浏览
 
 - 首页可切换四幅封面。点开大图后，用左右方向键或横向轻扫翻页，按 Esc 关闭。

@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" as="image" href="assets/camera.webp">
 <link rel="stylesheet" href="style.css?v=27">
-<script defer src="app.js?v=27"></script>
+<script defer src="app.js?v=28"></script>
 </head>
 <body data-page="home">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -96,7 +96,7 @@
 </section>
 <section id="work" hidden class="block">
 <div class="section-title"><h2>Selected <em>work</em></h2><span class="kicker">05　/　作品</span></div>
-<div class="filters" role="group" aria-label="按类型筛选"><button aria-pressed="true">全部 <sup>09</sup></button><button aria-pressed="false">数据研究 <sup>02</sup></button><button aria-pressed="false">创新实践 <sup>03</sup></button><button aria-pressed="false">网页应用 <sup>04</sup></button></div>
+<div class="filters" role="group" aria-label="按类型筛选"><button aria-pressed="true">全部 <sup>10</sup></button><button aria-pressed="false">数据研究 <sup>02</sup></button><button aria-pressed="false">创新实践 <sup>03</sup></button><button aria-pressed="false">网页应用 <sup>05</sup></button></div>
 <div id="projects"></div>
 </section>
 <section id="resume" class="block" hidden>
@@ -138,14 +138,14 @@
 <div><span>第二届“外研U词杯”全国大学生英语词汇智慧学习大赛<small>非英语专业组</small></span><strong>全国一等奖</strong></div>
 </div></section>
 <section class="cv-unit" id="experience"><h3>实践经历 <i>Experience</i></h3>
-<div class="cv-grid"><article><h4>数据采集与整理</h4><p>在出版社参与数据清洗与核对。在易达威实习时，参与编写<a href="https://github.com/zhuchaoyi86-netizen/ewa-faculty-crawler-workflow">教师信息采集脚本</a>，按院系去重、校验并导出 Excel。</p></article>
+<div class="cv-grid"><article><h4>数据采集与整理</h4><p>在易达威，我把八爪鱼和出版社参考脚本串起的半自动流程改成<a href="https://github.com/zhuchaoyi86-netizen/ewa-faculty-crawler-workflow">自动采集脚本</a>。输入院校官网后，脚本提取教师简介，用 OCR 补读图片，按院系导出 Excel。我把通用版与操作手册交给负责人供团队复用。</p></article>
 <article><h4>嘉兴银行 · 部门轮岗</h4><p>在市场部和业务部轮岗，核对商户财务数据与原始凭证。给纸质和电子档案建立索引，整理已结清的账本。</p></article>
 <article><h4>调研与跨学科合作</h4><p><a href="#/work/market">文娱付费调研</a>关心用户的选择，<a href="#/work/ice">冰层钻具项目</a>关心零件如何协同。</p></article>
 <article><h4>“盐光”音乐工作室</h4><p>在北京市级大创项目里，负责音乐制作教程和作品展示视频的拍摄与剪辑。<a href="#/work/studio">查看项目</a></p></article></div>
 </section>
 <section class="cv-unit" id="skills"><h3>技能 <i>Skills</i></h3><div class="cv-grid">
 <article><h4>数据整理与统计</h4><p>用 pandas 清洗文本，用 statsmodels 分析<a href="#/work/sentiment">食品笔记与点赞量</a>的关系。用 NumPy 做了 <a href="#/work/diffusion">1,500 次网络扩散模拟</a>，比较传播早期与后期的差异。</p></article>
-<article><h4>数据库与网页</h4><p>在<a href="#/work/dining">一人食地图</a>里用 SQL 关联餐厅、用户与评价。在<a href="#/work/lexiaoxian">乐小鲜</a>里用 JavaScript 汇总 122 笔模拟订单，核对退款前后的实收变化。</p></article>
+<article><h4>数据库与网页</h4><p>用 PHP 和 SQL 为<a href="#/work/dining">一人食地图</a>关联餐厅、用户与评价，用 SQLite 维护<a href="#/work/cineatlas">电影片库</a>。在<a href="#/work/lexiaoxian">乐小鲜</a>里用 JavaScript 汇总 122 笔模拟订单，核对退款前后的实收变化。</p></article>
 <article><h4>调研与表达</h4><p>问卷设计、用户分群、文本分析、报告撰写与可视化。也做文献整理、工程图制作以及视频拍摄与剪辑。</p></article>
 <article><h4>英语</h4><p>大学英语六级 584 分。能阅读英文文献和技术文档，整理研究摘要。</p></article></div></section>
 <section class="cv-unit" id="interests"><h3>书桌之外 <i>Interests</i></h3>
@@ -153,7 +153,7 @@
 <article><h4>文学</h4><p>喜欢读诗，也试着写。风经过树叶，能听见它，却看不清它。有一晚，我把这件小事写进了<a href="#/poetry/1">一首五律</a>。</p></article>
 <article><h4>历史</h4><p>读到一篇文章，常想知道它发表的那一年，别处的人又在写什么。后来，我把这些相遇排进了<a href="#/work/literature">一张年表</a>。</p></article>
 <article><h4>哲学</h4><p>我喜欢追问一个看似简单的词。比如“选择”，当可供挑选的东西早已排好顺序，我们还在多大程度上自由地选择？</p></article>
-<article><h4>动漫</h4><p>长篇故事最迷人的地方，是一个不起眼的细节，隔了几十集忽然有了回音。我也做了个<a href="#/work/anime">追番资料站</a>，给下一次重看留条路。</p></article>
+<article><h4>电影与动漫</h4><p>我在<a href="#/work/cineatlas">世界电影地图</a>里沿着城市和年代找电影，也喜欢追寻不同导演之间的创作联系。我也做了个<a href="#/work/anime">追番资料站</a>，给下一次重看留条路。</p></article>
 </div></section>
 </section>
 </main>

@@ -311,7 +311,7 @@ for(const node of [scene, $(".viewer img")]){
 
 const github="https://github.com/zhuchaoyi86-netizen/";
 const pages="https://zhuchaoyi86-netizen.github.io/";
-const projectKeys=["diffusion","sentiment","dining","literature","anime","market","ice","studio","lexiaoxian"];
+const projectKeys=["diffusion","sentiment","dining","literature","anime","market","ice","studio","lexiaoxian","cineatlas"];
 const projects=[
  {title:"互动网络中的 AI 使用经验扩散",stack:"PYTHON　/　SIS",repo:"network-diffusion",report:"SEEDING.md",
   question:"同一句经验，先讲给谁听？",
@@ -340,7 +340,10 @@ const projects=[
  {title:"乐小鲜 · 校园水果商城运营台",stack:"AXURE RP　/　JAVASCRIPT",repo:"lexiaoxian",
   question:"一盒水果退了款，当天的账对得上吗？",
   body:"校园自提点收到一条坏果投诉。运营人员要找出原订单，核对商品和金额，处理退款，再回到概览看实收有没有变化。我把管理信息系统课程小组的 Axure 原型扩展成可以从头走完这条流程的网页。",
-  facts:[["7 天","演示周期"],["122 笔","模拟订单"],["9.90 元","示例退款金额"]]}
+  facts:[["7 天","演示周期"],["122 笔","模拟订单"],["9.90 元","示例退款金额"]]},
+ {title:"CineAtlas 世界电影地图",stack:"SQLITE　/　PYTHON　/　JS",repo:"cineatlas",img:"cineatlas",url:"https://cineatlas-world.pages.dev/",
+  question:"看完《重庆森林》，下一站去哪儿？",
+  body:"从香港出发，可以沿着王家卫的作品年表往前走，也可以换一条路，看看同一年代的其他城市拍出了怎样的夜晚。我把 60 位导演、283 部电影和逐片短评放进了一张可以按年代、流派和主题筛选的地图。"}
 ];
 const essays=[
  [["从问答到网络","完整互动图有 6,939 个节点。仿真选取其中最大的连通分量，保留 2,407 个节点、2,549 条无向边。SIS 模型允许一个人退出讨论后再次活跃，身边活跃的邻居越多，下一步加入讨论的概率越大。"],
@@ -350,7 +353,7 @@ const essays=[
   ["估计与复核","对点赞量做对数变换和缩尾处理，用普通最小二乘回归控制文本长度、配图、标签、营销措辞和发布时间等因素。采用 HC3 稳健标准误后，混合评价系数为 −0.3389，p 值为 0.0069。"],
   ["哪些结论站得住","情绪密度的系数为正，但 p 值为 0.1264，证据不足。混合评价的负向关联在替换指标和剔除极端样本后仍然存在。账号影响力和平台曝光可能同时影响点赞，因此我把发现限定在样本相关性上。"]],
  [["从一顿晚饭出发","先给出预算，搜店名或菜品，再查看位置和分量。没想好吃什么时，可以随机选店。找到合适的餐厅后，可以先收藏，吃完再从私密性、服务、分量、氛围和性价比五方面记录体验。"],
-  ["数据库怎样串起一次用餐","课程小组项目。我的工作包括用 SQL 关联用户、餐厅和评价记录，让同一批数据既能按人查历史，也能按店看点评。完整版用 PHP、PDO 与 MariaDB 读写数据，评价表同时记录打卡与收藏状态。"],
+  ["数据库怎样串起一次用餐","课程小组项目。我的工作包括用 SQL 关联用户、餐厅和评价记录，让同一批数据既能按人查历史，也能按店看点评。在 XAMPP 中用 PHP 和 PDO 访问 MariaDB，关联用户、餐厅与评价三张表，按人统计评价、收藏和打卡次数。"],
   ["两个版本","公开体验版可检索、筛选、随机选店和查看菜品，收藏留在当前浏览器。注册、评价和后台管理在本地完整版中运行。餐厅数据用于课程演示，菜单和评分不代表实时营业情况。"]],
  [["把作家放回时代","围绕 1840 至 1949 年，将晚清、五四、三十年代和四十年代作为四个入口。作家档案通过作品关联到年表、文学社团和书架。作者按主要创作阶段归类，作品可以跨越分期。切到“生卒年对照”，还能看看哪些作家生活在同一时期。"],
   ["从一篇走到另一篇","搜索鲁迅，先读《呐喊》自序，再对照《彷徨》中的篇目。书架有 15 个阅读条目，单篇和合集存在重叠。阅读器保留原文来源，可切换转写版本，并在本机保存段落书签。"],
@@ -369,7 +372,10 @@ const essays=[
   ["截至中期","截至 2025 年 12 月中期检查，团队相关账号累计播放近 20 万次，工作室完成十余项委托，累计收入超过 1 万元。数字统计的是团队阶段成果，不能由此推算单条视频带来的订单量。"]],
  [["从原型到可操作的页面","在经营概览里按商家和日期筛选，点折线上的圆点，就能核对当天的订单。管理员可以从待办直接进入筛选结果。资料不完整的商家不能通过审核，已自提的订单也不能重复确认。"],
   ["一笔可以核对的退款","在售后申请里打开 LX51114。批准退款后，待处理申请从 3 条减到 2 条，5 月 20 日实收从 327.40 元降到 317.50 元。订单总数不变，操作日志里可以核对状态变化。"],
-  ["如何计算实收","按下单日汇总已支付金额，只扣除已经同意的全额退款。金额按分计算。演示数据为虚构样本，状态保存在当前浏览器中，可以随时重置，不涉及真实支付。"]]
+  ["如何计算实收","按下单日汇总已支付金额，只扣除已经同意的全额退款。金额按分计算。演示数据为虚构样本，状态保存在当前浏览器中，可以随时重置，不涉及真实支付。"]],
+ [["沿着地图选片","从导演标记进入作品年表，或直接搜索中英文片名。地点关联导演的出生、成长或创作经历，未必是影片取景地。"],
+  ["沿着关系读影史","42 条关系记录区分创作影响、交流合作和评论对读。遇到风格相近的两部电影，可以回到资料出处，辨别是导演亲述，还是后人的比较。"],
+  ["一次维护，多处浏览","用 SQLite 分表维护影片、主题、短评与导演关系，Python 导出前检查引用和图片。地图、片库与排行榜共用筛选条件，访客也能在本机收藏影片。"]]
 ];
 function evidence(p){
  return '<dl class="facts">'+p.facts.map(([value,label])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")+'</dl>';
@@ -383,9 +389,9 @@ $("#projects").innerHTML=projects.map((p,i)=>`
  <details ${i===0?'open':''}>
  <summary><span class="idx">/ ${pad(i+1)}</span><h3>${p.title}</h3><span class="stack">${p.stack}</span><span class="toggle" aria-hidden="true"></span></summary>
  <div class="case">
- ${p.facts?evidence(p):graphic[i]||`<a href="${pages+p.repo}/"><img loading="lazy" src="assets/${p.img}.jpg?v=27" alt="${p.title}首页"></a>`}
+ ${p.facts?evidence(p):graphic[i]||`<a href="${p.url || pages+p.repo+'/'}"><img loading="lazy" src="assets/${p.img}.jpg?v=27" alt="${p.title}首页"></a>`}
  <div><h4>${p.question}</h4><p>${p.body}</p>${i===0?'<p id="finding" aria-live="polite"></p>':""}
- ${p.repo?`<div class="links"><a href="${p.report?github+p.repo+'/blob/main/'+p.report:pages+p.repo+'/'}">${p.report?'阅读研究':'在线体验'} ${arrow}</a><a href="${github+p.repo}">项目源码 ${arrow}</a></div>`:""}</div>
+ ${p.repo?`<div class="links"><a href="${p.url || (p.report?github+p.repo+'/blob/main/'+p.report:pages+p.repo+'/')}">${p.report?'阅读研究':'在线体验'} ${arrow}</a><a href="${github+p.repo}">项目源码 ${arrow}</a></div>`:""}</div>
  </div><div class="essay">${essays[i].map(([title,text])=>`<article><h4>${title}</h4><p>${text}</p></article>`).join("")}</div></details>`).join("");
 function draw(){
  const nums=outcomes[$('select').value];
@@ -431,7 +437,7 @@ markTown(2);
 $$("[data-part]").forEach(b=>b.onclick=()=>$("#"+b.dataset.part).scrollIntoView({block:"start"}));
 $(".printcv").onclick=()=>window.print();
 
-$(".features").innerHTML=[0,3,2].map((id,i)=>`<a href="#/work/${projectKeys[id]}">
+$(".features").innerHTML=[0,projectKeys.indexOf("cineatlas"),2].map((id,i)=>`<a href="#/work/${projectKeys[id]}">
  <small>${["网络建模","数字人文","网页应用"][i]}</small>
  <h3>${projects[id].title} ${arrow}</h3>
  <p>${projects[id].question}</p>
