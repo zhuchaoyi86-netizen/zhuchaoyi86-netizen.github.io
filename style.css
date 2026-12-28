@@ -40,7 +40,7 @@ summary:hover .toggle,details[open] .toggle,details[open] .idx{color:var(--accen
 .case img,.album img{width:100%;display:block}
 .case h4{font-size:clamp(20px,1.7vw,32px);font-weight:500;line-height:1.45;margin:0 0 16px}
 .case p,.bio p{line-height:1.9;color:inherit}
-.links{margin-top:24px;justify-content:start;gap:24px}
+.links{margin-top:24px;justify-content:start;gap:8px 20px;flex-wrap:wrap}
 .text-link,.links a{padding:5px 0;border-bottom:1px solid #888}
 .chart{background:#eaf0f3;color:var(--text);padding:7%;min-width:0}
 .chart-title{gap:6px;margin-bottom:22px}.chart-title label{font:14px var(--mono)}
